@@ -9,10 +9,10 @@
  *      por ejemplo host 'sqlXXX.byethost.com', usuario 'bXX_XXXXXXX'
  * =====================================================================*/
 
-define('DB_HOST', 'localhost');
-define('DB_NOMBRE', 'bolivia_fitness');
-define('DB_USUARIO', 'root');
-define('DB_CLAVE', '');
+define('DB_HOST', 'sql306.infinityfree.com');
+define('DB_NOMBRE', 'if0_43641679_bolivian_fitness');
+define('DB_USUARIO', 'if0_43641679');
+define('DB_CLAVE', 'TdGDzqmwYl');
 
 /* ------------------------------------------------------------------ */
 
