@@ -36,15 +36,26 @@ Por último, poner esos datos en `api/config.php`.
 
 ## Diagrama de relaciones
 
-```
-categorias ──< productos ──< carrito_items >── carritos
-                   │                              │
-                   └──< pedido_items >── pedidos ─┘
-                                           │
-         ciudades ──< clientes ────────────┤
-         ciudades ──────────────────────────┤
-         formas_pago ───────────────────────┘
-```
+![Modelo entidad-relación](modelo_bolivia_fitness.png)
+
+El modelo editable está en **`modelo_bolivia_fitness.drawio`**.
+
+Para abrirlo:
+
+- En línea: entrar a https://app.diagrams.net → *Abrir archivo existente* →
+  elegir `modelo_bolivia_fitness.drawio`
+- En Visual Studio Code: instalar la extensión **Draw.io Integration**
+  (*hediet.vscode-drawio*) y hacer doble clic en el archivo
+- En la aplicación de escritorio draw.io: *Archivo* → *Abrir*
+
+Las tablas están agrupadas por color:
+
+| Color | Grupo | Tablas |
+|---|---|---|
+| Verde | Catálogo | `categorias`, `productos` |
+| Azul | Carrito | `carritos`, `carrito_items` |
+| Naranja | Pedidos | `clientes`, `pedidos`, `pedido_items` |
+| Morado | Catálogos auxiliares | `ciudades`, `formas_pago` |
 
 ## Comprobar que quedó bien instalada
 
