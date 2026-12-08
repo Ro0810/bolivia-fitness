@@ -21,18 +21,27 @@ O por consola:
 mysql -u root -p < bolivia_fitness.sql
 ```
 
-## Importar en un hosting gratuito (byet.host / InfinityFree)
+## Importar en un hosting gratuito (InfinityFree / byet.host)
 
-El hosting crea la base de datos por ti y le pone su propio nombre.
-Antes de importar, borrar del archivo estas dos líneas:
+Usar **`bolivia_fitness_hosting.sql`**.
 
-```sql
-CREATE DATABASE IF NOT EXISTS bolivia_fitness ...
-USE bolivia_fitness;
+Es el mismo contenido pero sin `CREATE DATABASE`, sin vistas y sin
+trigger, porque el hosting compartido no da permiso para crearlos y la
+importación se corta con el error:
+
+```
+#1142 - CREATE VIEW comando denegado a usuario 'if0_xxxxxxxx'@'...'
 ```
 
-Después, seleccionar la base que creó el panel e importar el archivo.
-Por último, poner esos datos en `api/config.php`.
+Pasos:
+
+1. Panel del hosting → **phpMyAdmin**
+2. Seleccionar a la izquierda la base que creó el panel
+3. Pestaña **Importar** → `bolivia_fitness_hosting.sql` → **Continuar**
+4. Poner los datos del panel en `api/config.php`
+
+Si antes te quedó una importación a medias, no pasa nada: el archivo
+empieza borrando las tablas, así que puedes volver a importarlo encima.
 
 ## Diagrama de relaciones
 

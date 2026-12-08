@@ -4,7 +4,21 @@ require __DIR__ . '/config.php';
 
 try {
     $pdo = conexion();
-    $filas = $pdo->query('SELECT * FROM vista_catalogo')->fetchAll();
+    // Consulta directa, sin vistas: los hostings gratuitos
+    // (InfinityFree, byet.host) no permiten crear vistas.
+    $sql = 'SELECT  p.id,
+                    p.nombre,
+                    c.nombre AS categoria,
+                    p.precio,
+                    p.descripcion,
+                    COALESCE(p.etiqueta, "") AS etiqueta,
+                    p.imagen,
+                    p.stock
+              FROM  productos p
+              JOIN  categorias c ON c.id = p.categoria_id
+             WHERE  p.activo = 1
+          ORDER BY  p.id';
+    $filas = $pdo->query($sql)->fetchAll();
 
     $productos = [];
     foreach ($filas as $f) {

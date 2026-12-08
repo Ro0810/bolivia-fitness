@@ -148,3 +148,28 @@ function estado_carrito(PDO $pdo, string $token): array
         'total'    => round($total, 2),
     ];
 }
+
+/**
+ * Indica si existe el trigger que descuenta el stock.
+ * En XAMPP si existe; en hostings gratuitos no se puede crear,
+ * asi que el descuento lo hace PHP dentro de la transaccion.
+ */
+function hay_trigger_stock(PDO $pdo): bool
+{
+    static $existe = null;
+    if ($existe !== null) {
+        return $existe;
+    }
+    try {
+        $st = $pdo->prepare(
+            'SELECT COUNT(*) FROM information_schema.TRIGGERS
+              WHERE TRIGGER_SCHEMA = DATABASE()
+                AND TRIGGER_NAME   = "tr_pedido_item_descuenta_stock"'
+        );
+        $st->execute();
+        $existe = ((int) $st->fetchColumn()) > 0;
+    } catch (Throwable $e) {
+        $existe = false;
+    }
+    return $existe;
+}

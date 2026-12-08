@@ -58,20 +58,34 @@ define('DB_CLAVE', '');
 
 ---
 
-## Publicar con base de datos en internet (byet.host / InfinityFree)
+## Publicar con base de datos en internet (InfinityFree / byet.host)
 
 Estos hostings gratuitos sí incluyen PHP y MySQL.
 
-1. Crear la cuenta y el dominio gratuito en el panel.
-2. En **MySQL Databases**, crear una base de datos. El panel entrega el
-   host, el usuario, la contraseña y el nombre (algo como `bXX_12345678_bf`).
-3. En **phpMyAdmin**, importar `basedatos/bolivia_fitness.sql`.
-   Antes de importar, borrar las dos líneas `CREATE DATABASE` y `USE` del
-   archivo, porque el hosting ya crea la base con su propio nombre.
-4. Editar `api/config.php` con los datos que dio el panel.
-5. Subir todos los archivos a `htdocs/` por el **File Manager** o por FTP.
+Usa el archivo **`basedatos/bolivia_fitness_hosting.sql`**, no el otro.
 
----
+1. Crear la cuenta y el hosting. Te dan un subdominio gratis.
+2. Panel → **MySQL Databases** → crear la base de datos. Anotar el
+   host, el usuario, la contraseña y el nombre que entrega el panel
+   (algo como `if0_12345678_bolivia_fitness`).
+3. Panel → **phpMyAdmin** → seleccionar esa base → pestaña **Importar**
+   → elegir `basedatos/bolivia_fitness_hosting.sql` → **Continuar**.
+4. Editar `api/config.php` con los cuatro datos del paso 2.
+5. Subir todos los archivos a `htdocs/` por File Manager o FTP.
+
+### Por qué hay dos archivos .sql
+
+El hosting compartido no da permiso para crear vistas ni triggers, y
+la importación falla con el error **#1142**.
+
+| Archivo | Para | Incluye |
+|---|---|---|
+| `bolivia_fitness.sql` | XAMPP, servidor propio | Tablas, datos, 3 vistas y el trigger |
+| `bolivia_fitness_hosting.sql` | InfinityFree, byet.host | Solo tablas y datos |
+
+El sitio funciona igual con cualquiera de los dos: las consultas van
+directo a las tablas, y cuando no existe el trigger el descuento de
+stock lo hace PHP dentro de la misma transacción del pedido.
 
 ## Base de datos
 

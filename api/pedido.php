@@ -113,7 +113,13 @@ try {
     ]);
     $pedidoId = (int) $pdo->lastInsertId();
 
-    // Detalle del pedido (el trigger descuenta el stock)
+    // Detalle del pedido.
+    // Si la base tiene el trigger, el stock se descuenta solo.
+    // Si no (hostings gratuitos), lo descuenta PHP aqui mismo.
+    $usarTrigger = hay_trigger_stock($pdo);
+    $bajarStock  = $pdo->prepare(
+        'UPDATE productos SET stock = GREATEST(stock - ?, 0) WHERE id = ?'
+    );
     $insItem = $pdo->prepare(
         'INSERT INTO pedido_items
             (pedido_id, producto_id, nombre_producto, precio_unitario, cantidad, subtotal)
@@ -129,6 +135,9 @@ try {
             (int) $it['cantidad'],
             $subtotal,
         ]);
+        if (!$usarTrigger) {
+            $bajarStock->execute([(int) $it['cantidad'], (int) $it['producto_id']]);
+        }
     }
 
     // El carrito queda cerrado y se vacia
