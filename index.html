@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bolivia Fitness: equipamiento, ropa deportiva y suplementos para superar tus límites.">
+  <title>Bolivia Fitness | Supera tus límites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topline">Entrena con actitud · Envíos a todo Bolivia</div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#inicio"><span class="brand-mark">B</span><span>BOLIVIA<small>FITNESS</small></span></a>
+      <nav><a href="#inicio">INICIO</a><a href="#categorias">CATEGORÍAS</a><a href="#tienda">TIENDA</a><a href="#contacto">CONTACTO</a></nav>
+      <div class="nav-actions"><button class="icon-btn" onclick="document.getElementById('tienda').scrollIntoView()">Explorar</button><button class="cart-btn" onclick="openCart()">🛒 Carrito <span class="count" id="cartCount">0</span></button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="eyebrow">Tu mejor versión empieza hoy</div>
+        <h1>SUPERA<br>TUS <span>LÍMITES.</span></h1>
+        <p>Equípate para cada entrenamiento. Encuentra accesorios, ropa deportiva y suplementos para acompañar tu progreso.</p>
+        <a class="btn-primary" href="#tienda">COMPRA AHORA <span>→</span></a>
+      </div>
+      <div class="hero-note">BOLIVIA FITNESS · ACTITUD EN MOVIMIENTO</div>
+    </section>
+
+    <div class="benefits">
+      <div class="benefit"><b>↗</b> Productos seleccionados</div>
+      <div class="benefit"><b>＋</b> Todo para tu entrenamiento</div>
+      <div class="benefit"><b>⌖</b> Envíos a todo Bolivia</div>
+    </div>
+
+    <section class="section" id="categorias">
+      <div class="section-head"><div><div class="eyebrow">Encuentra lo que necesitas</div><h2>ELIGE TU CAMINO</h2></div><p class="muted">Todo lo que necesitas para entrenar<br>con energía y confianza.</p></div>
+      <div class="categories">
+        <a class="category" href="#tienda" onclick="setCategory('Equipamiento')"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" alt="Equipamiento de gimnasio"><span>EQUIPAMIENTO <i>↗</i></span></a>
+        <a class="category" href="#tienda" onclick="setCategory('Suplementos')"><img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=800&q=80" alt="Suplementos deportivos"><span>SUPLEMENTOS <i>↗</i></span></a>
+        <a class="category" href="#tienda" onclick="setCategory('Ropa deportiva')"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=80" alt="Ropa deportiva"><span>ROPA DEPORTIVA <i>↗</i></span></a>
+      </div>
+    </section>
+
+    <div class="shop-wrap" id="tienda">
+      <section class="section">
+        <div class="section-head"><div><div class="eyebrow">Catálogo Bolivia Fitness</div><h2>TIENDA DE PRODUCTOS</h2></div><p class="muted">Selecciona tus favoritos<br>y agrégalos al carrito.</p></div>
+        <div class="shop-tools">
+          <input class="search" id="searchInput" type="search" placeholder="Buscar productos..." oninput="renderProducts()">
+          <select class="filter" id="categoryFilter" onchange="renderProducts()"><option value="Todos">Todas las categorías</option><option>Equipamiento</option><option>Suplementos</option><option>Ropa deportiva</option></select>
+          <select class="filter" id="sortFilter" onchange="renderProducts()"><option value="default">Ordenar por</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select>
+        </div>
+        <div class="products" id="productsGrid"></div>
+      </section>
+    </div>
+
+    <section class="promo">
+      <div class="promo-copy"><div class="eyebrow">Compromiso con tu progreso</div><h2>LA DISCIPLINA<br>MARCA LA DIFERENCIA.</h2><p>Los grandes resultados comienzan con pequeñas decisiones. Encuentra tu equipo, define tus objetivos y sigue avanzando.</p><a class="btn-primary" href="#tienda">EQUÍPATE HOY →</a></div>
+      <div class="promo-image" role="img" aria-label="Persona entrenando en gimnasio"></div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="contact">
+        <div><div class="eyebrow">Estamos para ayudarte</div><h2>HABLEMOS DE<br>TU PRÓXIMO RETO.</h2><p class="muted">¿Tienes dudas sobre un producto o tu pedido? Escríbenos y te ayudaremos a elegir lo mejor para tu entrenamiento.</p></div>
+        <div><div class="contact-card"><strong>✉ Atención al cliente</strong><p>boliviafitness@gmail.com</p><p>Lunes a sábado · 09:00 a 18:00</p></div><div class="contact-card"><strong>⌖ Ubicación</strong><p>La Paz, Bolivia</p><p>Realizamos envíos a todo el país.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">B</span><span>BOLIVIA<small>FITNESS</small></span></a><p>© 2026 Bolivia Fitness · Supera tus límites.</p><p>La Paz · Bolivia</p></div></footer>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Carrito de compras">
+    <div class="cart-head"><h2>Tu carrito <span id="cartTitleCount">(0)</span></h2><button class="close" onclick="closeCart()" aria-label="Cerrar">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot"><div class="subtotal"><span>Total</span><span id="cartTotal">Bs 0</span></div><p>El costo de envío se coordina al confirmar el pedido. Los precios están expresados en bolivianos.</p><button class="btn-primary checkout-btn" id="checkoutButton" onclick="openCheckout()">CONTINUAR COMPRA →</button></div>
+  </aside>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-box" id="checkoutContent">
+      <div class="modal-head"><h2>FINALIZAR COMPRA</h2><button onclick="closeCheckout()">×</button></div>
+      <p class="muted">Completa tus datos para registrar tu pedido.</p>
+      <div class="order-summary" id="orderSummary"></div>
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <div class="field"><label for="name">Nombre completo</label><input id="name" required placeholder="Tu nombre"></div>
+          <div class="field"><label for="phone">Celular</label><input id="phone" required type="tel" placeholder="Ej. 70000000"></div>
+          <div class="field full"><label for="email">Correo electrónico</label><input id="email" type="email" required placeholder="correo@ejemplo.com"></div>
+          <div class="field full"><label for="address">Dirección de entrega</label><input id="address" required placeholder="Zona, calle y número"></div>
+          <div class="field"><label for="city">Ciudad</label><select id="city" required><option value="">Seleccionar</option><option>La Paz</option><option>El Alto</option><option>Santa Cruz</option><option>Cochabamba</option><option>Oruro</option><option>Potosí</option><option>Sucre</option><option>Tarija</option><option>Trinidad</option><option>Cobija</option><option>Otra</option></select></div>
+          <div class="field"><label for="payment">Forma de pago</label><select id="payment" required><option value="">Seleccionar</option><option>Transferencia bancaria</option><option>QR</option><option>Pago contra entrega (coordinar)</option></select></div>
+          <div class="field full"><label for="notes">Nota (opcional)</label><textarea id="notes" rows="2" placeholder="Indicaciones para la entrega"></textarea></div>
+        </div>
+        <button class="btn-primary checkout-btn" style="margin-top:18px" type="submit">CONFIRMAR PEDIDO →</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast">Producto agregado al carrito</div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
